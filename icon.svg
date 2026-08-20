@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MediScan app icon">
+  <rect width="512" height="512" rx="128" fill="#07110f"/>
+  <path d="M146 352V160h59l51 89 51-89h59v192h-58V253l-38 65h-28l-38-65v99z" fill="#6ff5c7"/>
+  <circle cx="382" cy="130" r="28" fill="#ffc75a"/>
+</svg>

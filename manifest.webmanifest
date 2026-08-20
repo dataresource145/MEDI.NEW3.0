@@ -1,0 +1,19 @@
+{
+  "name": "MediScan Personal Medicine Tracker",
+  "short_name": "MediScan",
+  "description": "Private client medicine plans, secure uploads, reminders, and dose tracking.",
+  "start_url": "./dashboard.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06100e",
+  "theme_color": "#07110f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

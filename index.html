@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="MediScan is a private, mobile-first client medicine tracker with reminders, secure uploads, and an admin review dashboard.">
+  <meta name="color-scheme" content="dark">
+  <title>MediScan — Personal Medicine Tracking</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__MEDISCAN_READY)document.documentElement.classList.add('reveal-fallback')},1800)</script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="MediScan home">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Medi<span>Scan</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#features">How it works</a>
+      <a href="#reminders">Reminder demo</a>
+      <a href="#medicine-demo">Medicine guide</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="button button-quiet install-button" type="button" hidden>Install app</button>
+      <a class="button button-quiet home-signin" href="signin.html">Sign in</a>
+      <a class="button button-primary home-create" href="signup.html">Create account</a>
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="signup.html">Create account <span>01</span></a>
+      <a href="signin.html">Client sign in <span>02</span></a>
+      <a href="#features">How it works <span>03</span></a>
+      <a href="#reminders">Reminder demo <span>04</span></a>
+      <a href="#contact">Contact <span>05</span></a>
+    </nav>
+    <button class="button button-primary install-button" type="button" hidden>Install MediScan</button>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span></span> Personal medicine tracking · Mobile ready</div>
+        <h1>Your medicines, in one <em>calm place.</em></h1>
+        <p>Create a private client account, upload current medicine photos or clinic lists, follow source-linked medicine overviews, and track daily reminders from any device.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="signup.html">Create my account</a>
+          <a class="button button-secondary" href="signin.html">Open my dashboard</a>
+        </div>
+        <div class="trust-row" aria-label="App benefits">
+          <span><i></i> Separate client accounts</span>
+          <span><i></i> Private file storage</span>
+          <span><i></i> Admin review workflow</span>
+        </div>
+      </div>
+
+      <div class="hero-app reveal reveal-delay" aria-label="MediScan schedule preview">
+        <div class="preview-top">
+          <div>
+            <span class="preview-kicker">TODAY</span>
+            <strong id="previewDate">Your schedule</strong>
+          </div>
+          <span class="live-chip"><i></i> Active</span>
+        </div>
+        <div class="preview-score">
+          <div class="score-ring" aria-label="75 percent complete"><span>75<small>%</small></span></div>
+          <div><strong>3 of 4</strong><span>doses completed</span></div>
+        </div>
+        <div class="preview-list">
+          <article class="preview-dose complete"><time>8:00</time><span></span><div><strong>Metformin</strong><small>500 mg · With breakfast</small></div><b>Done</b></article>
+          <article class="preview-dose current"><time>1:00</time><span></span><div><strong>Amlodipine</strong><small>5 mg · With lunch</small></div><b>Now</b></article>
+          <article class="preview-dose"><time>9:00</time><span></span><div><strong>Atorvastatin</strong><small>10 mg · After dinner</small></div><b>Later</b></article>
+        </div>
+      </div>
+      <div class="safety-note reveal"><strong>Tracking aid, not a medical device.</strong> Photos are not automatic medicine identification. Always follow your prescription and qualified clinical advice.</div>
+    </section>
+
+    <section class="section reminder-section" id="reminders">
+      <div class="section-heading reveal">
+        <div><span class="section-number">01</span><span class="section-label">REMINDER COMMAND CENTRE</span></div>
+        <h2>Try the reminder experience.</h2>
+        <p>This public demo stays on this device. Create an account when you want your real plan saved securely across sessions.</p>
+      </div>
+
+      <div class="app-shell reveal">
+        <div class="app-toolbar">
+          <div class="toolbar-title"><span class="status-pulse"></span><div><strong>Today’s plan</strong><small id="todayLabel">Loading local time…</small></div></div>
+          <span class="engine-status" id="engineStatus">In-app reminders active</span>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card stat-card-accent"><small>Next dose</small><strong id="statNext">—</strong><span id="statNextCaption">Checking schedule</span></article>
+          <article class="stat-card"><small>Medicines</small><strong id="statMedicines">0</strong><span>scheduled today</span></article>
+          <article class="stat-card"><small>Taken</small><strong id="statTaken">0</strong><span>completed doses</span></article>
+          <article class="stat-card"><small>Adherence</small><strong id="statAdherence">100%</strong><span id="statAdherenceCaption">No dose due yet</span></article>
+        </div>
+
+        <div class="schedule-grid">
+          <section class="surface timeline-surface" aria-labelledby="timelineTitle">
+            <div class="surface-heading"><div><h3 id="timelineTitle">Medicine timeline</h3><p>Tap any action to update today’s progress.</p></div><span id="dateChip">Today</span></div>
+            <div class="timeline" id="timeline" aria-live="polite"></div>
+          </section>
+
+          <aside class="next-card" aria-labelledby="nextTitle">
+            <span class="next-label">NEXT MEDICINE</span>
+            <strong class="next-time" id="nextTime">—</strong>
+            <span class="countdown" id="countdown">Checking your schedule</span>
+            <div class="next-details"><strong id="nextTitle">Nothing due yet</strong><span id="nextMeta">Add a medicine to begin.</span></div>
+            <div class="next-actions">
+              <button class="button button-primary" id="takeNext" type="button">Mark taken</button>
+              <button class="button button-secondary" id="snoozeNext" type="button">Snooze 10m</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="tools-grid">
+          <section class="surface form-surface" aria-labelledby="formTitle">
+            <div class="surface-heading"><div><h3 id="formTitle">Add a medicine</h3><p>Use the exact timing given by your clinician or prescription.</p></div></div>
+            <form id="medicineForm">
+              <input id="editId" type="hidden">
+              <div class="form-grid">
+                <label><span>Medicine name</span><input id="medicineName" name="medicine" autocomplete="off" maxlength="80" placeholder="e.g. Metformin" required></label>
+                <label><span>Dose</span><input id="medicineDose" name="dose" autocomplete="off" maxlength="40" placeholder="e.g. 500 mg" required></label>
+                <label><span>Time</span><input id="medicineTime" name="time" type="time" required></label>
+                <label><span>Instructions</span><select id="medicineInstruction" name="instructions"><option>As directed</option><option>With food</option><option>Before food</option><option>After food</option><option>At bedtime</option></select></label>
+              </div>
+              <div class="form-actions">
+                <button class="button button-primary" id="saveMedicine" type="submit">Add to schedule</button>
+                <button class="button button-secondary" id="cancelEdit" type="button" hidden>Cancel edit</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="surface settings-surface" aria-labelledby="settingsTitle">
+            <div class="surface-heading"><div><h3 id="settingsTitle">Reminder tools</h3><p>Manage alerts and portable backups.</p></div></div>
+            <div class="setting-row"><div><strong>Reminder engine</strong><span>Checks while the app is open</span></div><button class="toggle is-on" id="engineToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle reminder engine"><span></span></button></div>
+            <label class="setting-row"><div><strong>Alert lead time</strong><span>Notify before dose time</span></div><select id="leadTime"><option value="0">At time</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option></select></label>
+            <div class="tool-buttons">
+              <button class="button button-secondary" id="enableAlerts" type="button">Enable alerts</button>
+              <button class="button button-secondary" id="testAlert" type="button">Test alert</button>
+              <button class="button button-secondary" id="exportData" type="button">Export backup</button>
+              <label class="button button-secondary file-button">Import backup<input id="importData" type="file" accept="application/json"></label>
+              <button class="button button-danger" id="resetData" type="button">Reset sample</button>
+            </div>
+            <p class="settings-note">Browser notifications are best-effort and require permission. Keep MediScan open for timed checks; always use your prescription as the primary source.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="medicine-demo">
+      <div class="section-heading reveal">
+        <div><span class="section-number">02</span><span class="section-label">CURATED MEDICINE DEMO</span></div>
+        <h2>Start with sourced information.</h2>
+        <p>Explore a small, clearly labelled guide. Signed-in clients get source links and unknown medicines are never filled with invented clinical claims.</p>
+      </div>
+      <div class="demo-card reveal">
+        <form class="demo-search" id="demoForm">
+          <label for="demoQuery">Medicine name</label>
+          <div><input id="demoQuery" autocomplete="off" maxlength="120" placeholder="Try Metformin 500mg"><button class="button button-primary" type="submit">View card</button></div>
+        </form>
+        <div class="quick-tags" aria-label="Example medicines">
+          <button type="button" data-example="Metformin 500mg">Metformin</button>
+          <button type="button" data-example="Amlodipine 5mg">Amlodipine</button>
+          <button type="button" data-example="Atorvastatin 10mg">Atorvastatin</button>
+          <button type="button" data-example="Paracetamol 650mg">Paracetamol</button>
+        </div>
+        <div class="demo-results" id="demoResults" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section feature-section" id="features">
+      <div class="section-heading reveal">
+        <div><span class="section-number">03</span><span class="section-label">MEANINGFUL UPGRADES</span></div>
+        <h2>A complete client-to-admin workflow.</h2>
+        <p>Every client gets a separate mobile dashboard while authorized admins can organize reviews in one place.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal"><span>01</span><div class="feature-icon">○</div><h3>Personal accounts</h3><p>Name, age, medicine plans, schedules, and dose history stay attached to the correct signed-in client.</p></article>
+        <article class="feature-card reveal"><span>02</span><div class="feature-icon">⇧</div><h3>Private uploads</h3><p>Clients can submit current medicine photos, prescriptions, or clinic documents into protected Supabase Storage.</p></article>
+        <article class="feature-card reveal"><span>03</span><div class="feature-icon">◷</div><h3>Daily tracking</h3><p>Due, overdue, taken, and snoozed states keep today’s medicine routine clear on a phone.</p></article>
+        <article class="feature-card reveal"><span>04</span><div class="feature-icon">◎</div><h3>Client admin</h3><p>Allowlisted admins can see all clients, review uploads, and assign a medicine and reminder to a client plan.</p></article>
+        <article class="feature-card reveal"><span>05</span><div class="feature-icon">Aa</div><h3>Accessible motion</h3><p>Scroll reveals stay light and automatically switch off when the user requests reduced motion.</p></article>
+        <article class="feature-card reveal"><span>06</span><div class="feature-icon">◇</div><h3>Privacy by design</h3><p>Row-level policies isolate client data, uploads use expiring links, and the browser receives only a publishable key.</p></article>
+      </div>
+    </section>
+
+    <section class="section process-section" id="how-it-works">
+      <div class="process-copy reveal"><span class="section-label">HOW IT WORKS</span><h2>Three calm steps.</h2></div>
+      <div class="process-grid">
+        <article class="reveal"><span>1</span><h3>Join</h3><p>Create a private account with your name, age, email, and password.</p></article>
+        <article class="reveal"><span>2</span><h3>Organize</h3><p>Add label details or upload a medicine photo or clinic list for review.</p></article>
+        <article class="reveal"><span>3</span><h3>Track</h3><p>Use today’s dashboard to mark doses taken, snooze, and follow your plan.</p></article>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="contact-card reveal">
+        <div class="contact-copy"><span class="section-label">GET IN TOUCH</span><h2>Have a project in mind?</h2><p>Send a message about this portfolio build. When Supabase is connected, it appears securely in the admin inbox.</p><a href="mailto:dharmsenjaliya2@gmail.com">dharmsenjaliya2@gmail.com</a></div>
+        <form id="contactForm" class="contact-form">
+          <label><span>Name</span><input id="contactName" name="name" autocomplete="name" maxlength="80" required></label>
+          <label><span>Email</span><input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="160" required></label>
+          <label><span>Message</span><textarea id="contactMessage" name="message" rows="4" maxlength="1500" required></textarea></label>
+          <button class="button button-primary" id="contactSubmit" type="submit">Send message</button>
+          <p class="form-status" id="contactStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top"><span class="brand-mark">M</span><span>Medi<span>Scan</span></span></a>
+    <p>Personal medicine tracking · Built by Dharm Senjaliya</p>
+    <p>Not medical advice. In an emergency, contact local emergency services.</p>
+  </footer>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+  <noscript><div class="noscript">MediScan needs JavaScript for reminders and interactive scheduling.</div></noscript>
+
+  <script src="assets/supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

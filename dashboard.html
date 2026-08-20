@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07110f">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>My dashboard — MediScan</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/client.css">
+</head>
+<body class="client-body">
+  <a class="skip-link" href="#clientMain">Skip to dashboard</a>
+  <div class="client-boot" id="clientBoot" role="status">
+    <span class="boot-mark">M</span><strong>Opening your private dashboard</strong><small>Loading your medicine plan…</small>
+  </div>
+  <div class="client-setup" id="clientSetup" hidden>
+    <div><span class="boot-mark">M</span><h1>Connect Supabase first</h1><p>Add the project URL and publishable key to <code>assets/supabase-config.js</code>, then run <code>supabase/schema.sql</code>.</p><a class="button button-primary" href="index.html">Back to home</a></div>
+  </div>
+
+  <div id="clientApp" hidden>
+    <header class="client-header">
+      <a class="brand" href="index.html"><span class="brand-mark">M</span><span>Medi<span>Scan</span></span></a>
+      <nav class="client-desktop-nav" aria-label="Dashboard">
+        <button class="is-active" type="button" data-view-button="overview">Overview</button>
+        <button type="button" data-view-button="medicines">My medicines</button>
+        <button type="button" data-view-button="uploads">Uploads</button>
+        <button type="button" data-view-button="library">Medicine guide</button>
+        <button type="button" data-view-button="profile">Profile</button>
+      </nav>
+      <div class="client-user"><span class="client-avatar" id="clientAvatar">M</span><div><strong id="headerName">Client</strong><small>Private account</small></div><button class="icon-button" id="signOutButton" type="button" title="Sign out" aria-label="Sign out">↗</button></div>
+    </header>
+
+    <main class="client-main" id="clientMain">
+      <section class="client-view is-active" data-view="overview">
+        <div class="client-title-row">
+          <div><span class="client-kicker" id="todayText">TODAY</span><h1 id="welcomeHeading">Good day.</h1><p>Your private medicine routine at a glance.</p></div>
+          <button class="button button-primary" type="button" data-open-medicine>Add medicine</button>
+        </div>
+
+        <div class="health-disclaimer"><span>i</span><p><strong>Tracking support only.</strong> MediScan does not identify pills or prescribe treatment. Match every entry to your official label and qualified clinical advice.</p></div>
+
+        <div class="client-stats">
+          <article class="client-stat stat-highlight"><small>Next dose</small><strong id="nextDoseStat">—</strong><span id="nextDoseCaption">Checking today</span></article>
+          <article class="client-stat"><small>Today</small><strong id="todayDoseCount">0</strong><span>scheduled doses</span></article>
+          <article class="client-stat"><small>Taken</small><strong id="takenDoseCount">0</strong><span id="adherenceCaption">Nothing due yet</span></article>
+          <article class="client-stat"><small>Uploads</small><strong id="pendingUploadCount">0</strong><span>waiting for review</span></article>
+        </div>
+
+        <div class="overview-grid">
+          <section class="client-surface">
+            <div class="surface-title"><div><span>TODAY'S PLAN</span><h2>Medicine timeline</h2><p>Tap a dose when you take it, or snooze it for ten minutes.</p></div><button class="text-button" type="button" data-view-button="medicines">Manage</button></div>
+            <div class="client-timeline" id="todayTimeline"><div class="client-empty">Loading your plan…</div></div>
+          </section>
+          <aside class="overview-side">
+            <section class="next-dose-card" id="nextDoseCard">
+              <span>NEXT UP</span><time id="nextDoseTime">—</time><h2 id="nextDoseName">No dose scheduled</h2><p id="nextDoseMeta">Add a medicine and reminder time to begin.</p>
+              <div><button class="button button-primary" id="takeNextButton" type="button" disabled>Mark taken</button><button class="button button-secondary" id="snoozeNextButton" type="button" disabled>Snooze 10m</button></div>
+            </section>
+            <section class="quick-card"><span>QUICK ACTIONS</span><button type="button" data-open-medicine><b>＋</b><i>Add medicine & reminder</i></button><button type="button" data-go="uploads"><b>⇧</b><i>Upload medicine or prescription</i></button><button type="button" id="enableNotifications"><b>◷</b><i>Enable browser alerts</i></button></section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="client-view" data-view="medicines" hidden>
+        <div class="client-title-row"><div><span class="client-kicker">PERSONAL PLAN</span><h1>My medicines.</h1><p>Only add details shown on your package or prescription.</p></div><button class="button button-primary" type="button" data-open-medicine>Add medicine</button></div>
+        <div class="medicine-plan-list" id="medicinePlanList"><div class="client-empty">Loading medicines…</div></div>
+      </section>
+
+      <section class="client-view" data-view="uploads" hidden>
+        <div class="client-title-row"><div><span class="client-kicker">PRIVATE DOCUMENTS</span><h1>Medicine uploads.</h1><p>Organize current medicine photos and clinic or hospital lists for admin review.</p></div></div>
+        <div class="upload-grid">
+          <form class="upload-form client-surface" id="uploadForm">
+            <div class="surface-title"><div><span>NEW UPLOAD</span><h2>Add a private file</h2><p>Images or PDF, up to 8 MB.</p></div></div>
+            <label class="upload-drop" id="uploadDrop"><input id="medicalFile" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf"><span>⇧</span><strong id="fileLabel">Choose a medicine photo or document</strong><small>JPEG, PNG, WEBP, HEIC or PDF · 8 MB maximum</small></label>
+            <label class="button button-secondary camera-button">Take a new photo<input id="cameraFile" type="file" accept="image/*" capture="environment"></label>
+            <div class="upload-fields"><label><span>Document type</span><select id="uploadType"><option value="medicine_photo">Current medicine photo</option><option value="prescription">Doctor's medicine list / prescription</option><option value="clinic_document">Clinic or hospital document</option></select></label><label><span>Clinic or hospital</span><input id="clinicName" maxlength="140" placeholder="Optional"></label><label><span>Doctor's name</span><input id="doctorName" maxlength="140" placeholder="Optional"></label><label class="wide"><span>Notes for review</span><textarea id="uploadNotes" rows="3" maxlength="1200" placeholder="What should the admin know about this file?"></textarea></label></div>
+            <label class="upload-confirm"><input id="uploadConfirm" type="checkbox" required><span>I understand this upload is not automatic medicine identification or medical advice.</span></label>
+            <button class="button button-primary" id="uploadButton" type="submit">Upload securely</button><p class="form-status" id="uploadStatus" role="status"></p>
+          </form>
+          <section class="client-surface"><div class="surface-title"><div><span>MY FILES</span><h2>Review status</h2><p>Private links expire automatically.</p></div></div><div class="upload-list" id="uploadList"><div class="client-empty">Loading uploads…</div></div></section>
+        </div>
+      </section>
+
+      <section class="client-view" data-view="library" hidden>
+        <div class="client-title-row"><div><span class="client-kicker">SOURCE-LINKED GUIDES</span><h1>Know your medicines.</h1><p>General education only. Your own label and clinician decide your treatment.</p></div></div>
+        <label class="library-search"><span>Search guide</span><input id="librarySearch" type="search" maxlength="100" placeholder="Search by medicine name or category"></label>
+        <div class="client-library" id="clientLibrary"><div class="client-empty">Loading medicine guides…</div></div>
+      </section>
+
+      <section class="client-view" data-view="profile" hidden>
+        <div class="client-title-row"><div><span class="client-kicker">ACCOUNT</span><h1>My profile.</h1><p>Keep your basic account information accurate.</p></div></div>
+        <div class="profile-grid">
+          <form class="profile-form client-surface" id="profileForm"><div class="surface-title"><div><span>PERSONAL DETAILS</span><h2>Client information</h2><p>Your email is managed by Supabase Authentication.</p></div></div><label><span>Full name</span><input id="profileName" autocomplete="name" maxlength="100" required></label><label><span>Age</span><input id="profileAge" type="number" inputmode="numeric" min="1" max="120" required></label><label><span>Email</span><input id="profileEmail" type="email" readonly></label><button class="button button-primary" type="submit">Save profile</button><p class="form-status" id="profileStatus" role="status"></p></form>
+          <section class="client-surface account-card"><div class="surface-title"><div><span>PRIVACY & ACCESS</span><h2>Account controls</h2></div></div><p>Your database records and files are protected by user-specific policies. An allowlisted MediScan administrator can review client records and submitted documents.</p><button class="button button-secondary" id="profileNotifications" type="button">Enable browser alerts</button><button class="button button-danger" id="profileSignOut" type="button">Sign out on this device</button><small>To delete the full account, contact the site administrator. Do not upload documents you do not have permission to store.</small></section>
+        </div>
+      </section>
+    </main>
+
+    <nav class="client-mobile-nav" aria-label="Mobile dashboard">
+      <button class="is-active" type="button" data-view-button="overview"><span>⌂</span>Today</button>
+      <button type="button" data-view-button="medicines"><span>◫</span>Medicines</button>
+      <button type="button" data-view-button="uploads"><span>⇧</span>Uploads</button>
+      <button type="button" data-view-button="library"><span>⌕</span>Guide</button>
+      <button type="button" data-view-button="profile"><span>○</span>Profile</button>
+    </nav>
+  </div>
+
+  <dialog class="medicine-dialog" id="medicineDialog">
+    <form method="dialog" class="dialog-shell" id="medicineDialogForm">
+      <div class="dialog-heading"><div><span id="medicineDialogKicker">NEW MEDICINE</span><h2 id="medicineDialogTitle">Add to my plan</h2><p>Copy the details from your official label.</p></div><button class="dialog-close" value="cancel" type="submit" formnovalidate aria-label="Close">×</button></div>
+      <input id="planMedicineId" type="hidden"><input id="planLibraryId" type="hidden">
+      <div class="dialog-fields"><label><span>Medicine name</span><input id="planName" maxlength="100" autocomplete="off" required></label><label><span>Dose / strength</span><input id="planDose" maxlength="100" placeholder="e.g. 500 mg" required></label><label class="wide"><span>Label instructions</span><input id="planInstructions" maxlength="500" placeholder="e.g. With breakfast"></label><label><span>Reminder time</span><input id="planTime" type="time" required></label><label><span>Start date</span><input id="planStart" type="date" required></label><label><span>End date (optional)</span><input id="planEnd" type="date"></label></div>
+      <div class="dialog-actions"><button class="button button-secondary" value="cancel" type="submit" formnovalidate>Cancel</button><button class="button button-primary" id="savePlanButton" value="default" type="submit">Save medicine</button></div><p class="form-status" id="planStatus" role="status"></p>
+    </form>
+  </dialog>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="assets/supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="assets/dashboard.js" defer></script>
+</body>
+</html>

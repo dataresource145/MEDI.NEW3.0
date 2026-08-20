@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="Create your private MediScan medication tracking account.">
+  <meta name="color-scheme" content="dark">
+  <title>Create account — MediScan</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/auth.css">
+</head>
+<body class="auth-body" data-auth-page="signup">
+  <a class="skip-link" href="#authMain">Skip to account form</a>
+  <header class="auth-header">
+    <a class="brand" href="index.html"><span class="brand-mark">M</span><span>Medi<span>Scan</span></span></a>
+    <a class="button button-secondary" href="signin.html">Sign in</a>
+  </header>
+  <main class="auth-main" id="authMain">
+    <section class="auth-story">
+      <span class="auth-kicker">YOUR PRIVATE HEALTH ROUTINE</span>
+      <h1>One clear place for <em>your medicines.</em></h1>
+      <p>Create a personal account to keep medicine plans, prescription uploads, reminders, and dose history together across your devices.</p>
+      <div class="auth-benefits">
+        <span><i>✓</i> Your records are isolated with Supabase row-level security</span>
+        <span><i>✓</i> Photos and documents stay in a private storage bucket</span>
+        <span><i>✓</i> You control your schedule; clinicians remain the source of truth</span>
+      </div>
+    </section>
+    <section class="auth-card" aria-labelledby="signupTitle">
+      <div id="setupNotice" class="setup-notice" hidden><strong>Owner setup required</strong><p>Connect Supabase in <code>assets/supabase-config.js</code> before clients create accounts.</p></div>
+      <div class="auth-card-heading"><span>NEW CLIENT</span><h2 id="signupTitle">Create your account</h2><p>All fields are required. Use an email you can access.</p></div>
+      <form class="auth-form" id="signupForm">
+        <div class="auth-row">
+          <label><span>Full name</span><input id="fullName" name="name" autocomplete="name" maxlength="100" required></label>
+          <label><span>Age</span><input id="age" name="age" type="number" inputmode="numeric" autocomplete="bday-year" min="1" max="120" required></label>
+        </div>
+        <label><span>Email</span><input id="email" name="email" type="email" autocomplete="email" maxlength="160" required></label>
+        <label class="password-field"><span>Password</span><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" data-password-toggle="password">Show</button></label>
+        <label class="password-field"><span>Confirm password</span><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" data-password-toggle="confirmPassword">Show</button></label>
+        <label class="check-line"><input id="consent" type="checkbox" required><span>I understand MediScan supports tracking only and does not diagnose, identify a medicine from a photo, or replace a doctor, pharmacist, prescription, or emergency service.</span></label>
+        <button class="button button-primary auth-submit" id="authSubmit" type="submit">Create private account</button>
+        <p class="form-status" id="authStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="auth-success" id="authSuccess" hidden><strong>Check your email</strong><p>Open the confirmation link from Supabase, then return to sign in. If email confirmation is disabled, you will enter the dashboard immediately.</p></div>
+      <p class="auth-switch">Already registered? <a href="signin.html">Sign in to your dashboard</a></p>
+      <p class="auth-safety">Do not use this site for emergencies. Medicine photos are submitted for organized review and are not automatically verified or clinically interpreted.</p>
+    </section>
+  </main>
+  <script src="assets/supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="assets/auth.js" defer></script>
+</body>
+</html>

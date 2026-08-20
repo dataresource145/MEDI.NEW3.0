@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07110f">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>MediScan Admin</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#adminMain">Skip to admin content</a>
+  <header class="admin-header"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>Medi<span>Scan</span></span></a><a class="button button-secondary" href="index.html">View public site</a></header>
+  <main id="adminMain" class="admin-main">
+    <section class="admin-login" id="loginView">
+      <div class="login-copy"><span class="section-label">PROTECTED OPERATIONS</span><h1>Client care, organized.</h1><p>Review every registered client, their medicine plan, private uploads, reminders, and contact messages from one allowlisted admin account.</p><div class="privacy-callout"><strong>Authorized access only</strong><span>Client records and medical uploads are sensitive. Access is granted only through the <code>admins</code> allowlist and audited Supabase authentication.</span></div></div>
+      <div class="login-card">
+        <div id="setupNotice" class="setup-notice" hidden><strong>Supabase setup required</strong><p>Add the project URL and publishable key to <code>assets/supabase-config.js</code>, then run <code>supabase/schema.sql</code>.</p></div>
+        <form id="loginForm"><div class="login-card-heading"><span>ADMIN SIGN IN</span><h2>Welcome back</h2><p>Use an account added to the Supabase admin allowlist.</p></div><label><span>Email</span><input id="adminEmail" type="email" autocomplete="username" required></label><label><span>Password</span><input id="adminPassword" type="password" autocomplete="current-password" minlength="8" required></label><button class="button button-primary" id="loginButton" type="submit">Sign in securely</button><p class="form-status" id="loginStatus" role="status"></p></form>
+      </div>
+    </section>
+
+    <section class="admin-dashboard" id="dashboardView" hidden>
+      <div class="dashboard-heading"><div><span class="section-label">MEDISCAN ADMIN</span><h1>Control room.</h1><p id="adminIdentity">Signed in</p></div><div class="dashboard-actions"><button class="button button-secondary" id="refreshAdmin" type="button">Refresh</button><button class="button button-danger" id="signOutButton" type="button">Sign out</button></div></div>
+      <div class="admin-stats"><article><small>Total clients</small><strong id="clientCount">—</strong><span>registered profiles</span></article><article><small>Active medicines</small><strong id="activePlanCount">—</strong><span>across clients</span></article><article><small>Pending files</small><strong id="pendingReviewCount">—</strong><span>need review</span></article><article><small>Enquiries</small><strong id="messageCount">—</strong><span id="newMessageCount">new</span></article></div>
+      <div class="admin-tabs" role="tablist" aria-label="Admin sections"><button class="is-active" type="button" role="tab" aria-selected="true" data-tab="clients">Clients</button><button type="button" role="tab" aria-selected="false" data-tab="messages">Inbox</button><button type="button" role="tab" aria-selected="false" data-tab="medicines">Medicine guide</button><button type="button" role="tab" aria-selected="false" data-tab="settings">Site settings</button></div>
+
+      <section class="admin-panel is-active" id="clientsPanel" data-panel="clients" role="tabpanel">
+        <div class="panel-heading"><div><h2>All clients</h2><p>Profiles, active medicine plans, and private upload review status.</p></div><label class="filter-label client-search"><span>Search</span><input id="clientSearch" type="search" placeholder="Name or email"></label></div>
+        <div class="client-directory" id="clientDirectory"><div class="admin-empty">Loading clients…</div></div>
+      </section>
+
+      <section class="admin-panel" id="messagesPanel" data-panel="messages" role="tabpanel" hidden>
+        <div class="panel-heading"><div><h2>Contact inbox</h2><p>Messages from the public contact form.</p></div><label class="filter-label"><span>Status</span><select id="messageFilter"><option value="all">All messages</option><option value="new">New</option><option value="read">Read</option><option value="archived">Archived</option></select></label></div><div class="message-list" id="messageList"><div class="admin-empty">Loading enquiries…</div></div>
+      </section>
+
+      <section class="admin-panel" id="medicinesPanel" data-panel="medicines" role="tabpanel" hidden>
+        <div class="panel-heading"><div><h2>Source-linked medicine guide</h2><p>Published records appear in client dashboards. Keep summaries general and link an authoritative source.</p></div><button class="button button-primary" id="newMedicineButton" type="button">New guide</button></div>
+        <div class="library-grid"><div class="medicine-admin-list" id="medicineAdminList"><div class="admin-empty">Loading medicine guides…</div></div><form class="medicine-editor" id="medicineEditor"><input id="medicineRecordId" type="hidden"><div class="editor-heading"><span id="editorMode">NEW RECORD</span><h3 id="editorTitle">Create medicine guide</h3></div><label><span>Name</span><input id="recordName" maxlength="100" required></label><div class="editor-row"><label><span>Category</span><input id="recordCategory" maxlength="80" placeholder="Medicine guide"></label><label><span>Strength label</span><input id="recordStrength" maxlength="100" placeholder="Check your label"></label></div><label><span>Timing guidance</span><input id="recordTiming" maxlength="200" placeholder="Follow your prescription label"></label><label><span>General overview</span><textarea id="recordSummary" rows="4" maxlength="1200" required></textarea></label><label><span>Safety note</span><textarea id="recordSafety" rows="3" maxlength="1200" required></textarea></label><label><span>Authoritative source URL</span><input id="recordSource" type="url" maxlength="500" placeholder="https://..."></label><label class="publish-check"><input id="recordPublished" type="checkbox"><span>Publish to client medicine guide</span></label><div class="editor-actions"><button class="button button-primary" id="saveRecordButton" type="submit">Save guide</button><button class="button button-danger" id="deleteRecordButton" type="button" hidden>Delete</button></div><p class="form-status" id="editorStatus" role="status"></p></form></div>
+      </section>
+
+      <section class="admin-panel" id="settingsPanel" data-panel="settings" role="tabpanel" hidden>
+        <div class="panel-heading"><div><h2>Public site settings</h2><p>Shared contact and landing-page values.</p></div></div><form class="settings-editor" id="settingsEditor"><label><span>Public contact email</span><input id="settingEmail" type="email" maxlength="160" value="dharmsenjaliya2@gmail.com" required></label><label><span>Hero badge</span><input id="settingBadge" maxlength="100" value="Personal medicine tracking · Mobile ready"></label><label><span>Announcement</span><textarea id="settingAnnouncement" rows="3" maxlength="500" placeholder="Optional public announcement"></textarea></label><button class="button button-primary" type="submit">Save settings</button><p class="form-status" id="settingsStatus" role="status"></p></form>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="client-detail-dialog" id="clientDetailDialog">
+    <div class="client-detail-shell">
+      <div class="detail-heading"><div><span>CLIENT RECORD</span><h2 id="detailClientName">Client</h2><p id="detailClientMeta">—</p></div><button id="closeClientDetail" type="button" aria-label="Close client record">×</button></div>
+      <div class="detail-summary" id="detailSummary"></div>
+      <div class="detail-tabs"><button class="is-active" type="button" data-detail-tab="plan">Medicine plan</button><button type="button" data-detail-tab="files">Uploads & review</button><button type="button" data-detail-tab="assign">Assign medicine</button></div>
+      <section class="detail-panel" data-detail-panel="plan"><div class="detail-adherence" id="detailAdherence"></div><div id="detailPlan" class="detail-list"></div></section>
+      <section class="detail-panel" data-detail-panel="files" hidden><div id="detailUploads" class="detail-list"></div></section>
+      <section class="detail-panel" data-detail-panel="assign" hidden>
+        <form class="assign-form" id="assignMedicineForm"><input id="assignClientId" type="hidden"><label><span>Related upload (optional)</span><select id="assignUpload"><option value="">No related upload</option></select></label><div class="editor-row"><label><span>Medicine name</span><input id="assignName" maxlength="100" required></label><label><span>Dose / strength</span><input id="assignDose" maxlength="100" required></label></div><label><span>Label instructions</span><input id="assignInstructions" maxlength="500" placeholder="As directed"></label><div class="editor-row"><label><span>Reminder time</span><input id="assignTime" type="time" value="08:00" required></label><label><span>Start date</span><input id="assignStart" type="date" required></label></div><button class="button button-primary" id="assignButton" type="submit">Assign to client plan</button><p class="form-status" id="assignStatus" role="status"></p></form>
+      </section>
+    </div>
+  </dialog>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="assets/supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="assets/admin.js" defer></script>
+</body>
+</html>
